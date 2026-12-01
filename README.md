@@ -8,7 +8,7 @@ I hold the Google Cybersecurity Certificate and I am training to become a SOC an
 
 ## Projects
 
-1. Beacon hunt in a packet capture (coming this week)
+1. [Beacon hunt in a packet capture](project-1-beacon-hunt/README.md) - found a command-and-control beacon (about one check-in a minute) in a practice capture using Wireshark.
 
 ## Skills practised
 

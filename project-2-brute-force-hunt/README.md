@@ -1,9 +1,9 @@
 # Project 2: Brute force and password spraying hunt
 
-**Analyst:** Yusuf Firdausi Bala
-**Date:** 4 December 2026
-**Tool:** Splunk Enterprise (local install)
-**Data:** `practice_logins.log`, 145 simulated login events for host `web01`. All data is practice data. No real organisation is involved.
+- **Analyst:** Yusuf Firdausi Bala
+- **Date:** 4 December 2026
+- **Tool:** Splunk Enterprise (local install)
+- **Data:** `practice_logins.log`, 145 simulated login events for host `web01`. All data is practice data. No real organisation is involved.
 
 ## Summary
 

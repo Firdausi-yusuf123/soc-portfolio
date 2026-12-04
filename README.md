@@ -9,6 +9,7 @@ I hold the Google Cybersecurity Certificate and I am training to become a SOC an
 ## Projects
 
 1. [Beacon hunt in a packet capture](project-1-beacon-hunt/README.md) - found a command-and-control beacon (about one check-in a minute) in a practice capture using Wireshark.
+2. [Brute force and password spraying hunt](project-2-brute-force-hunt/README.md) - found a brute force attack that got in (32 failed logins, then 2 successes) and a password spraying attempt that failed, in practice login logs using Splunk.
 
 ## Skills practised
 

@@ -97,12 +97,9 @@ Detection: keep both searches as saved alerts. Alert on one source trying 3 or m
 
 - The data is a small simulated sample, so the thresholds would need tuning on real traffic.
 - Both attackers' IP addresses could be shared or spoofed in real life, so the address alone would not prove who is behind an attack.
-- I did not have data beyond login events, so I cannot say what the attacker did after logging in.
-
-
 - The login log alone could not show what the attacker did after logging in. Part 2 answers that using a second log, web01_activity.log.
 
-- ## Part 2: What the attacker did next
+## Part 2: What the attacker did next
 
 The login log showed that 203.0.113.77 got into `admin` on `web01`, but not what happened afterwards. I pivoted into a second log, `web01_activity.log` (53 simulated events), taking one clue and searching it for more. All data is practice data.
 

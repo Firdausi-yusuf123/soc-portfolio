@@ -98,3 +98,54 @@ Detection: keep both searches as saved alerts. Alert on one source trying 3 or m
 - The data is a small simulated sample, so the thresholds would need tuning on real traffic.
 - Both attackers' IP addresses could be shared or spoofed in real life, so the address alone would not prove who is behind an attack.
 - I did not have data beyond login events, so I cannot say what the attacker did after logging in.
+
+- ## Part 2: What the attacker did next
+
+The login log showed that 203.0.113.77 got into `admin` on `web01`, but not what happened afterwards. I pivoted into a second log, `web01_activity.log` (53 simulated events), taking one clue and searching it for more. All data is practice data.
+
+### Pivot 1: the attacker's address
+
+```
+index=main sourcetype=web01_activity src_ip=203.0.113.77 | sort _time | table _time, user, action, detail
+```
+
+This returned 10 events: two logins, a set of commands, a new account and a logout at 2026-12-01 13:58:30.
+
+![Everything 203.0.113.77 did on web01](04-attacker-after-login.png)
+
+### Pivot 2: a new address found in the `wget` line
+
+The `wget` command pointed at a second outside address, **203.0.113.90**. I searched for it:
+
+```
+index=main sourcetype=web01_activity "203.0.113.90" | sort _time | table _time, src_ip, action, detail, dest_ip, dest_port
+```
+
+This returned 10 events: the download, then nine connections from `web01` (10.0.0.8) to 203.0.113.90 on port 4444, about every 60 seconds from 2026-12-01 13:46:00 to 13:54:01.
+
+![Connections from web01 to 203.0.113.90 on port 4444](05-beacon-callbacks.png)
+
+### Timeline
+
+| When (2026-12-01) | MITRE ATT&CK tactic | What the log shows | Proven or suspected |
+|---|---|---|---|
+| 13:42:40 to 13:43:05 | Discovery | Someone from 203.0.113.77, logged in as `admin`, ran `whoami`, `id` and `cat /etc/passwd` | Proven |
+| 13:44:02 to 13:44:35 | Execution | The same session downloaded `tool.sh` from 203.0.113.90 with `wget`, made it runnable with `chmod +x`, and ran it | Proven. What `tool.sh` did: suspected |
+| 13:45:10 | Persistence | The same session created the account `svc_update` | Created: proven. Purpose (a way back in): suspected |
+| 13:46:00 to 13:54:01 | Command and Control | `web01` connected to 203.0.113.90 on port 4444 nine times, about every 60 seconds | Connections: proven. That `tool.sh` caused them: suspected |
+
+The regular 60-second gaps, the single destination address and port, and the fact that the address is where `tool.sh` came from match the pattern of a beacon (an infected machine checking in with an attacker's server).
+
+### Recommended actions
+
+1. **Preserve the evidence first:** save both logs and the screenshots.
+2. **Contain my own side:** isolate `web01` from the network without rebooting it, and disable (not delete) the `admin` and `svc_update` accounts after recording their details.
+3. **Block** 203.0.113.77 and 203.0.113.90 at the firewall, including outbound traffic on port 4444.
+4. **Investigate** what `tool.sh` did, and reset any credentials stored on `web01`.
+5. **Escalate** it as an incident, because the attacker had a way back in.
+
+### Limitations
+
+- This is a small simulated log, with no file sizes or process details, so what `tool.sh` did is not proven.
+- The link between `tool.sh` and the 60-second connections rests on timing and the shared address, so it is suspected.
+- Addresses can be spoofed or shared in real life, and I have no data on what the attacker did after 13:54:01 other than the logout at 13:58:30.

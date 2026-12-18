@@ -2,7 +2,7 @@
 
 > **Simulated lab.** The three emails are public sample files, not mail from a real company. Every address, IP address and website is defanged with [@] and [.].
 
-**Status:** draft. The Lessons learned section is still to be added.
+**Status:** complete
 
 ## Source and safety
 
@@ -71,4 +71,8 @@ These are ideas. They were not tested, because this is a simulated lab with no l
 
 ## Lessons learned
 
-To be added.
+**Proven vs suspected.** Proven: the From line says `eMail Admin <noreply[@]domain[.]com>` and the link website is knu[.]edu[.]af, which does not match the sender's domain. Suspected: if someone clicked, they could be taken to a fake page that asks for their login. The page was not opened. I can tell the difference because the Proven line is a line in the file that I can quote, but the Suspected line is about a page I never opened, so the file cannot show it.
+
+**A mistake I repeated.** I kept giving the sentence near a link as the link text. For example, on sample 01 I wrote "To continue using your address, confirm your ownership", but the real link text was "Confirm ownership". The rule that fixes it: the link text is the words between `>` and `</A>` on the anchor tag line, and the real destination is the `href` in the same line.
+
+**Next time.** I would check whether the email really came from the sender it claims. I would look in the email headers for the SPF, DKIM and DMARC results, which were not present in these samples. Whether the recipient clicked is not shown, and I would look in proxy and DNS logs to find out.

@@ -1,7 +1,6 @@
 # SOC Portfolio
 
-Simulated SOC analyst labs and incident reports by Yusuf Firdausi Bala.
-
+Simulated SOC analyst labs and incident reports by Firdausi Yusuf Bala.
 ## About me
 
 I hold the Google Cybersecurity Certificate and I am training to become a SOC analyst. All projects here use simulated or practice data. No real organisation is involved.
